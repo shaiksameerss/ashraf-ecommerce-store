@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashraf E-commerce Store | Everyday things for the home</title>
+<meta name="description" content="A demo online store selling kitchen, living and desk goods.">
+<style>
+:root{--ink:#17352f;--soft:#52695f;--bg:#f3f6f1;--card:#fff;--line:#d5ded4;--accent:#f2b632}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:700 23px Georgia,serif;color:var(--ink);text-decoration:none}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:11px 18px;font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover{background:#24564c}
+.hero{background:var(--accent)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding-top:52px;padding-bottom:52px}
+h1{font:700 clamp(34px,5.5vw,58px)/1.06 Georgia,serif;margin:0 0 16px;text-wrap:balance}
+.hero p{font-size:18px;max-width:46ch;margin:0 0 24px}
+.hero svg{width:100%;max-height:290px}
+h2{font:700 30px Georgia,serif;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin:48px 0 22px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{background:none;border:1px solid var(--ink);border-radius:8px;padding:7px 14px}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:180px;display:grid;place-items:center}
+.pic svg{height:140px}
+.info{padding:16px;display:flex;flex-direction:column;flex:1}
+.info h3{margin:0 0 4px;font-size:18px}
+.info p{margin:0 0 16px;color:var(--soft);font-size:15px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-weight:700;font-size:18px}
+.about{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;margin:64px auto;padding-top:40px;border-top:1px solid var(--line)}
+.about p{margin:0 0 14px;max-width:62ch}
+footer{background:var(--ink);color:#fff;padding:26px 0;font-size:15px}
+dialog{border:0;padding:24px;width:min(420px,100vw);height:100dvh;max-height:none;margin:0 0 0 auto;color:var(--ink)}
+dialog::backdrop{background:rgba(23,53,47,.55)}
+.item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qty button,.close{background:none;border:1px solid var(--line);border-radius:6px;min-width:34px;height:34px}
+.total{margin:20px 0;font-size:19px;font-weight:700}
+@media(max-width:700px){.hero .wrap,.about{grid-template-columns:1fr}.hero svg{max-height:200px}.logo{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Demo store. Products are samples and no real orders are taken.</div>
+<header><div class="wrap">
+<a class="logo" href="#top">Ashraf E-commerce Store</a>
+<button class="btn" id="open">Cart (<span id="count">0</span>)</button>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Good things for ordinary days</h1>
+<p>Mugs, lamps, throws and desk pieces with simple shapes and honest materials, made to be used every day.</p>
+<a class="btn" href="#shop">Shop the collection</a>
+</div>
+<svg viewBox="0 0 360 240" aria-hidden="true"><path d="M10 212h340" stroke="#17352f" stroke-width="6"/><path d="M95 110h110l16 100H79z" fill="#17352f"/><path d="M108 110q42-44 84 0z" fill="#24564c"/><circle cx="150" cy="82" r="9" fill="#17352f"/><path d="M212 140l46-24-28 62" fill="#17352f"/><path d="M96 116C62 22 238 22 204 116" fill="none" stroke="#fff" stroke-width="9"/><path d="M272 150h54v46q0 14-14 14h-26q-14 0-14-14z" fill="#fff"/><path d="M326 163q22 2 0 28" fill="none" stroke="#fff" stroke-width="7"/></svg>
+</div></section>
+<section class="wrap" id="shop">
+<div class="bar"><h2>Shop</h2><div class="filters" id="filters"></div></div>
+<div class="grid" id="grid"></div>
+</section>
+<section class="wrap about" id="about">
+<h2>About the store</h2>
+<div><p>Ashraf E-commerce Store is a sample homeware shop with a small range for the kitchen, living room and desk.</p>
+<p>Browse by category, add pieces to your cart and change quantities. Checkout is only a demonstration, so you will never be asked for payment details.</p></div>
+</section>
+</main>
+<footer><div class="wrap">Ashraf E-commerce Store, a demo storefront hosted on GitHub Pages.</div></footer>
+<dialog id="cart" aria-labelledby="cartTitle">
+<div class="row"><h2 id="cartTitle">Your cart</h2><button class="close" id="close" aria-label="Close cart">✕</button></div>
+<div id="items"></div>
+<div class="total" id="total"></div>
+<button class="btn" id="checkout">Try demo checkout</button>
+<p id="msg" role="status"></p>
+</dialog>
+<script>
+// Edit this list to change the products. Prices are in rupees.
+const products = [
+{id:1,name:"Stoneware mug",cat:"Kitchen",price:449,bg:"#dcebe4",text:"A 350 ml mug with a wide handle and matte glaze.",art:'<path d="M25 25h55v55q0 15-15 15H40q-15 0-15-15z" fill="#2f7566"/><path d="M80 40q26 3 0 34" fill="none" stroke="#2f7566" stroke-width="8"/>'},
+{id:2,name:"Pour-over kettle",cat:"Kitchen",price:1899,bg:"#fbe7b5",text:"Steel kettle with a slim spout for a slow, steady pour.",art:'<path d="M38 45h44l8 50H30z" fill="#17352f"/><path d="M36 85L12 40" stroke="#17352f" stroke-width="7"/><path d="M80 52q32 0 12 34" fill="none" stroke="#17352f" stroke-width="7"/><circle cx="60" cy="38" r="6" fill="#17352f"/>'},
+{id:3,name:"Acacia serving board",cat:"Kitchen",price:999,bg:"#f1dfd0",text:"Solid wood board for bread, fruit or snacks.",art:'<rect x="32" y="38" width="56" height="70" rx="10" fill="#9a5b34"/><rect x="51" y="10" width="18" height="34" rx="8" fill="#9a5b34"/><circle cx="60" cy="20" r="4" fill="#f1dfd0"/><path d="M45 52v42M60 52v42M75 52v42" stroke="#7d4726" stroke-width="2"/>'},
+{id:4,name:"Woven cotton throw",cat:"Living",price:1499,bg:"#dfe4f3",text:"A soft 130 by 170 cm throw for the sofa or bed.",art:'<path d="M22 25h76v70H22z" fill="#46599b"/><path d="M22 42h76M22 60h76M22 78h76" stroke="#f2b632" stroke-width="5"/><path d="M27 95v12M40 95v12M53 95v12M67 95v12M80 95v12M93 95v12" stroke="#46599b" stroke-width="4"/>'},
+{id:5,name:"Dome table lamp",cat:"Living",price:2299,bg:"#f8d9cf",text:"Warm, low light for a bedside or reading corner.",art:'<path d="M20 58q40-76 80 0z" fill="#c4472b"/><path d="M60 58v42" stroke="#17352f" stroke-width="7"/><path d="M38 103h44" stroke="#17352f" stroke-width="9" stroke-linecap="round"/>'},
+{id:6,name:"Ribbed planter",cat:"Living",price:699,bg:"#e0eccf",text:"Ceramic pot with a drainage hole. Plant not included.",art:'<path d="M60 64Q24 52 28 18q32 6 32 46Q62 14 94 14q0 40-34 50" fill="#4b8a3f"/><path d="M34 64h52l-7 42H41z" fill="#c9764a"/><path d="M50 66l2 38M60 66v38M70 66l-2 38" stroke="#a85c34" stroke-width="3"/>'},
+{id:7,name:"Linen notebook",cat:"Desk",price:349,bg:"#fbe7b5",text:"160 dotted pages that lie flat when open.",art:'<rect x="28" y="16" width="64" height="88" rx="5" fill="#46599b"/><path d="M41 16v88" stroke="#2f3e74" stroke-width="4"/><rect x="52" y="32" width="28" height="16" fill="#fff"/><path d="M84 16v88" stroke="#f2b632" stroke-width="4"/>'},
+{id:8,name:"Desk organiser",cat:"Desk",price:799,bg:"#dcebe4",text:"Keeps pens, cards and cables in one place.",art:'<path d="M42 60V20M56 60V12M70 60V26" stroke="#c4472b" stroke-width="7" stroke-linecap="round"/><path d="M28 54h56v50H28z" fill="#17352f"/><path d="M62 74h40v30H62z" fill="#2f7566"/>'}
+];
+const $ = id => document.getElementById(id);
+const money = n => "₹" + n.toLocaleString("en-IN");
+let cart = {}, cat = "All";
+try { cart = JSON.parse(localStorage.getItem("cart")) || {}; } catch (e) {}
+
+function drawShop() {
+  $("filters").innerHTML = ["All","Kitchen","Living","Desk"].map(c => '<button data-cat="' + c + '" aria-pressed="' + (c === cat) + '">' + c + '</button>').join("");
+  $("grid").innerHTML = products.filter(p => cat === "All" || p.cat === cat).map(p =>
+    '<article class="card"><div class="pic" style="background:' + p.bg + '"><svg viewBox="0 0 120 120" aria-hidden="true">' + p.art + '</svg></div><div class="info"><h3>' + p.name + '</h3><p>' + p.text + '</p><div class="row"><span class="price">' + money(p.price) + '</span><button class="btn" data-add="' + p.id + '" aria-label="Add ' + p.name + ' to cart">Add to cart</button></div></div></article>').join("");
+}
+function drawCart() {
+  const lines = products.filter(p => cart[p.id]);
+  $("count").textContent = lines.reduce((n, p) => n + cart[p.id], 0);
+  $("items").innerHTML = lines.map(p => '<div class="item"><div><strong>' + p.name + '</strong><div class="qty"><button data-step="-1" data-id="' + p.id + '" aria-label="Remove one ' + p.name + '">−</button>' + cart[p.id] + '<button data-step="1" data-id="' + p.id + '" aria-label="Add one ' + p.name + '">+</button></div></div><span>' + money(p.price * cart[p.id]) + '</span></div>').join("") || "<p>Your cart is empty. Add something from the shop.</p>";
+  $("total").textContent = lines.length ? "Total " + money(lines.reduce((n, p) => n + p.price * cart[p.id], 0)) : "";
+  $("checkout").hidden = !lines.length;
+  try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) {}
+}
+function change(id, step) {
+  cart[id] = (cart[id] || 0) + step;
+  if (cart[id] < 1) delete cart[id];
+  $("msg").textContent = "";
+  drawCart();
+}
+$("filters").onclick = e => { if (e.target.dataset.cat) { cat = e.target.dataset.cat; drawShop(); } };
+$("grid").onclick = e => {
+  const b = e.target;
+  if (!b.dataset.add) return;
+  change(b.dataset.add, 1);
+  b.textContent = "Added";
+  setTimeout(() => b.textContent = "Add to cart", 1000);
+};
+$("items").onclick = e => { if (e.target.dataset.step) change(e.target.dataset.id, +e.target.dataset.step); };
+$("open").onclick = () => $("cart").showModal();
+$("close").onclick = () => $("cart").close();
+$("checkout").onclick = () => { cart = {}; drawCart(); $("msg").textContent = "Demo complete. No order was placed and nothing was charged."; };
+drawShop();
+drawCart();
+</script>
+</body>
+</html>
